@@ -1,17 +1,24 @@
 package org.example;
 
-//TIP Чтобы <b>запустить</b> код, нажмите <shortcut actionId="Run"/> или
-// нажмите на значок <icon src="AllIcons.Actions.Execute"/> на полях.
 public class Main {
     static void main() {
-        //TIP Нажмите <shortcut actionId="ShowIntentionActions"/>, когда курсор находится на подсвеченном тексте,
-        // чтобы увидеть предложения IntelliJ IDEA по исправлению.
-        IO.println(String.format("Hello and welcome!"));
+        WeightedProduct rice = new WeightedProduct("Рис", "Длиннозёрный");
+        PackedWeightedProduct packedRice =
+                new PackedWeightedProduct(rice, 2.0, new Packaging("Пакет", 0.125));
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Нажмите <shortcut actionId="Debug"/>, чтобы начать отладку кода. Мы установили одну <icon src="AllIcons.Debugger.Db_set_breakpoint"/> точку останова
-            // для вас, но вы всегда можете добавить больше, нажав <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
-        }
+        PieceProduct apple = new PieceProduct("Яблоко", "Зелёное", 0.25);
+        PackedPieceProduct packedApples =
+                new PackedPieceProduct(apple, 4, new Packaging("Коробка", 0.125));
+
+        PackedProductSet giftSet = new PackedProductSet(
+                "Подарок", new Packaging("Подарочная коробка", 0.75),
+                packedRice, packedApples
+        );
+
+        ProductBatch batch = new ProductBatch("Утренняя поставка", packedRice, giftSet);
+
+        System.out.println(batch.getDescription());
+        System.out.println(batch.getProducts().length);
+        System.out.println(batch.getWeight());
     }
 }
