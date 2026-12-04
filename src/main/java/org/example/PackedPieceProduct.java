@@ -2,19 +2,18 @@ package org.example;
 
 import java.util.Objects;
 
-public class PackedPieceProduct implements PackedProduct {
-    private final PieceProduct product;
+public class PackedPieceProduct extends PieceProduct implements PackedProduct {
     private final int quantity;
     private final Packaging packaging;
 
     public PackedPieceProduct(PieceProduct product, int quantity, Packaging packaging){
-        this.product = product;
+        super(product.getName(), product.getDescription(), product.getWeight());
         this.quantity = quantity;
         this.packaging = packaging;
     }
 
     public PieceProduct getProduct() {
-        return product;
+        return new PieceProduct(getName(), getDescription(), getWeight());
     }
 
     public int getQuantity() {
@@ -26,13 +25,8 @@ public class PackedPieceProduct implements PackedProduct {
     }
 
     @Override
-    public String getName(){
-        return product.getName();
-    }
-
-    @Override
     public double getNetWeight(){
-        return quantity * product.getWeight();
+        return quantity * getWeight();
     }
 
     @Override
@@ -42,25 +36,21 @@ public class PackedPieceProduct implements PackedProduct {
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-
-        if (obj == null || getClass() != obj.getClass()) {
+        if (!super.equals(obj)) {
             return false;
         }
 
         PackedPieceProduct other = (PackedPieceProduct) obj;
-        return Objects.equals(product, other.product) && quantity == other.quantity && Objects.equals(packaging, other.packaging);
+        return quantity == other.quantity && Objects.equals(packaging, other.packaging);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(product, quantity, packaging);
+        return Objects.hash(super.hashCode(), quantity, packaging);
     }
 
     @Override
     public String toString() {
-        return "PackedPieceProduct {product = " + product + ", quantity = " + quantity + ", packaging = " + packaging + " }";
+        return "PackedPieceProduct {name = " + getName() + ", description = " + getDescription() + ", weight = " + getWeight() + ", quantity = " + quantity + ", packaging = " + packaging + " }";
     }
 }

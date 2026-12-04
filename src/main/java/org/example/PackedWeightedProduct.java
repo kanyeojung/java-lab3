@@ -1,19 +1,18 @@
 package org.example;
 import java.util.Objects;
 
-public class PackedWeightedProduct implements PackedProduct{
-    private final WeightedProduct product;
+public class PackedWeightedProduct extends WeightedProduct implements PackedProduct{
     private final double weight;
     private final Packaging packaging;
 
-    public PackedWeightedProduct(WeightedProduct product,double weight, Packaging packaging) {
-        this.product = product;
+    public PackedWeightedProduct(WeightedProduct product, double weight, Packaging packaging) {
+        super(product.getName(), product.getDescription());
         this.weight = weight;
         this.packaging = packaging;
     }
 
     public WeightedProduct getProduct() {
-        return product;
+        return new WeightedProduct(getName(), getDescription());
     }
 
     public double getWeight() {
@@ -22,11 +21,6 @@ public class PackedWeightedProduct implements PackedProduct{
 
     public Packaging getPackaging() {
         return packaging;
-    }
-
-    @Override
-    public String getName() {
-        return product.getName();
     }
 
     @Override
@@ -41,25 +35,21 @@ public class PackedWeightedProduct implements PackedProduct{
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-
-        if (obj == null || getClass() != obj.getClass()) {
+        if (!super.equals(obj)) {
             return false;
         }
 
         PackedWeightedProduct other = (PackedWeightedProduct) obj;
-        return Objects.equals(product, other.product) && Double.compare(weight, other.weight) == 0 && Objects.equals(packaging, other.packaging);
+        return Double.compare(weight, other.weight) == 0 && Objects.equals(packaging, other.packaging);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(product, weight, packaging);
+        return Objects.hash(super.hashCode(), weight, packaging);
     }
 
     @Override
     public String toString() {
-        return "PackedWeightedProduct { product = " + product + ", weight = " + weight + ", packaging = " + packaging + '}';
+        return "PackedWeightedProduct {name = " + getName() + ", description = " + getDescription() + ", weight = " + weight + ", packaging = " + packaging + '}';
     }
 }
